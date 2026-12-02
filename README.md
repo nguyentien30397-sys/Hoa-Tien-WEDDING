@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Nguyễn Tiến & Phương Hoa — Thiệp cưới online
 
 An online wedding invitation for Nguyễn Tiến and Phương Hoa. Guests open a red-and-gold invitation card, which starts gentle background music and reveals the couple, both families, the wedding date with a live countdown, and the details of each ceremony.
@@ -44,3 +45,6 @@ The workflow configures the correct base path for both project repositories (`ow
 
 - Fill in the real date, lunar date, parents' names, and venue addresses
 - Optional: photo gallery, RSVP form, gift / bank-transfer section
+=======
+# WEDDING
+>>>>>>> 7a4126e04e5df9800d7dbae1248bca141bdb36c8
