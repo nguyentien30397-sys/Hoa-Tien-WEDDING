@@ -40,6 +40,7 @@ function Home() {
         <Album />
         <SaveTheDate />
         <Events />
+        <QrCodes />
         <Closing />
       </main>
       <MusicToggle playing={music.playing} onToggle={music.toggle} />
@@ -401,7 +402,31 @@ function Events() {
     </section>
   )
 }
+function QrCodes() {
+  if (!wedding.qrCodes?.length) return null
 
+  return (
+    <section className="py-16 px-4 max-w-4xl mx-auto text-center">
+      <Reveal>
+        <h2 className="font-script text-4xl sm:text-5xl text-primary mb-8">
+          Mừng cưới
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 justify-items-center">
+          {wedding.qrCodes.map((qr, index) => (
+            <div key={index} className="flex flex-col items-center">
+              <img
+                src={publicAsset(qr.src)}
+                alt={qr.alt}
+                loading="lazy"
+                className="w-64 sm:w-72 h-auto rounded-2xl shadow-md border border-gold/20"
+              />
+            </div>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  )
+}
 function Closing() {
   return (
     <section className="relative isolate mt-12 overflow-hidden">
