@@ -79,7 +79,7 @@ export const wedding: Wedding = {
       id: 'vu-quy',
       name: 'Lễ Vu Quy',
       englishName: 'Tea ceremony · Bride’s family',
-      startsAt: '2026-12-27T14:00:00',
+      startsAt: '2026-12-26T14:00:00',
       venue: 'Tư gia nhà gái',
       address: 'Thôn Đình Cựu - Xã Cổ Lễ - Tỉnh Ninh Bình',
     },
@@ -131,7 +131,18 @@ export const wedding: Wedding = {
     },
   ],
 }
-
+ qrCodes: [
+    {
+      title: 'QR của chú rể',
+      src: '/img/qr-chu-re.jpg',
+      alt: 'Mã QR mừng cưới chú rể',
+    },
+    {
+      title: 'QR của cô dâu',
+      src: '/img/qr-co-dau.jpg',
+      alt: 'Mã QR mừng cưới cô dâu',
+    },
+  ],
 const VN_OFFSET = '+07:00'
 
 /** Parses a wedding date-time string as Vietnam local time. */
