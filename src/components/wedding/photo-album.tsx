@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight, Heart, ImageIcon } from 'lucide-react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  ImageIcon,
+  Pause,
+  Play,
+} from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -11,7 +18,18 @@ import { wedding, type WeddingPhoto } from '@/lib/wedding'
 import { Reveal } from '@/components/wedding/reveal'
 
 const PLACEHOLDER_COUNT = 6
-const AUTOPLAY_MS = 5000
+const AUTOPLAY_MS = 4000
+
+const newAlbumPhotos: WeddingPhoto[] = [
+  {
+    src: '/img/album/photobot1.jpg',
+    alt: 'Khoảnh khắc đáng nhớ trong album cưới',
+  },
+  {
+    src: '/img/album/photobot2.jpg',
+    alt: 'Một khoảnh khắc yêu thương của cô dâu và chú rể',
+  },
+]
 
 const photoCaptions = [
   'Giữa muôn người, chúng mình tìm thấy nhau và chọn nắm tay nhau qua những chặng đường.',
@@ -20,10 +38,12 @@ const photoCaptions = [
   'Một ngày đáng nhớ, nơi hai tiếng “đồng ý” mở ra hành trình chung đôi.',
   'Từ hôm nay, mọi bình yên và ước mơ đều có một người cùng sẻ chia.',
   'Cảm ơn bạn đã hiện diện, để ngày vui của chúng mình thêm trọn vẹn.',
+  'Từng khoảnh khắc bên nhau góp thành câu chuyện tình yêu của chúng mình.',
+  'Mong chặng đường phía trước luôn đầy ắp tiếng cười, yêu thương và bình yên.',
 ]
 
 export function PhotoAlbum() {
-  const photos = wedding.photos
+  const photos = [...wedding.photos, ...newAlbumPhotos]
   const [open, setOpen] = useState<number | null>(null)
 
   if (photos.length === 0) {
@@ -92,17 +112,7 @@ function Carousel({
   }
 
   return (
-    <div
-      className="mt-16"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setPaused(false)
-        }
-      }}
-    >
+    <div className="mt-16">
       <div className="relative overflow-hidden rounded-3xl border border-gold/40 bg-card/60 p-2 shadow-[0_24px_70px_-35px_oklch(0.4_0.12_27/0.55)] sm:p-3">
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted sm:aspect-[16/10]">
           {photos.map((photo, photoIndex) => (
@@ -172,6 +182,15 @@ function Carousel({
               >
                 <ChevronRight className="size-5" />
               </button>
+              <button
+                type="button"
+                onClick={() => setPaused((current) => !current)}
+                aria-label={paused ? 'Tiếp tục tự động chuyển ảnh' : 'Tạm dừng tự động chuyển ảnh'}
+                aria-pressed={paused}
+                className="absolute right-4 top-4 z-30 inline-flex size-10 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white shadow-lg backdrop-blur transition hover:bg-black/60 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/80 sm:right-6 sm:top-6"
+              >
+                {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
+              </button>
             </>
           )}
         </div>
@@ -210,7 +229,7 @@ function AlbumImage({
     <img
       src={publicAsset(photo.src)}
       alt={photo.alt}
-      loading="lazy"
+      loading="eager"
       decoding="async"
       className={className}
     />
