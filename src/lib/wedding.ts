@@ -72,7 +72,7 @@ export const wedding: Wedding = {
 
   verse: 'Trăm năm tình viên mãn — Bạc đầu nghĩa phu thê',
   invitation:
-    'Hai trái tim cùng chung một nhịp, hai gia đình cùng chung một niềm vui. Chúng mình trân trọng kính mời bạn đến chung vui và chứng kiến khoảnh khắc thiêng liêng nhất của cuộc đời chúng mình.',
+    'Hai trái tim cùng chung một nhịp, hai gia đình cùng chung một niềm vui. Chúng mình trân trọng kính mời bạn,anh,chị,em đến chung vui và chứng kiến khoảnh khắc thiêng liêng nhất của cuộc đời chúng mình.',
 
   events: [
     {
