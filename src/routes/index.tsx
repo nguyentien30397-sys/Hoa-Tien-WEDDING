@@ -60,7 +60,7 @@ const PETALS = [
 function Hero() {
   const d = dateParts(wedding.date)
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center px-4 pt-20 pb-24 sm:px-6">
+    <section className="relative isolate flex min-h-[88svh] items-center px-4 pt-16 pb-16 sm:px-6 sm:pt-20 sm:pb-20">
       <img
         src={publicAsset('/img/hero-blossoms.png')}
         alt=""
@@ -100,10 +100,7 @@ function Hero() {
             className="mt-6 font-display text-[clamp(3.4rem,11vw,7.5rem)] leading-[0.92] font-medium text-primary"
             aria-label={`${wedding.groom.name} và ${wedding.bride.name}`}
           >
-            <span
-              className="block animate-rise"
-              style={{ animationDelay: '0.25s' }}
-            >
+            <span className="block animate-rise" style={{ animationDelay: '0.25s' }}>
               {wedding.groom.name}
             </span>
             <span
@@ -112,54 +109,34 @@ function Hero() {
             >
               &amp;
             </span>
-            <span
-              className="block animate-rise pl-[18%] italic"
-              style={{ animationDelay: '0.55s' }}
-            >
+            <span className="block animate-rise pl-[18%] italic" style={{ animationDelay: '0.55s' }}>
               {wedding.bride.name}
             </span>
           </h1>
 
-          <div
-            className="mt-12 flex animate-rise items-center gap-5 sm:gap-8"
-            style={{ animationDelay: '0.75s' }}
-          >
+          <div className="mt-10 flex animate-rise items-center gap-5 sm:mt-12 sm:gap-8" style={{ animationDelay: '0.75s' }}>
             <div className="text-right">
-              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                {d.weekday}
-              </p>
-              <p className="mt-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                {d.time}
-              </p>
+              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{d.weekday}</p>
+              <p className="mt-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">{d.time}</p>
             </div>
             <div className="h-14 w-px bg-gold/60" />
-            <p className="font-display text-6xl leading-none text-primary sm:text-7xl">
-              {d.dd}
-            </p>
+            <p className="font-display text-6xl leading-none text-primary sm:text-7xl">{d.dd}</p>
             <div className="h-14 w-px bg-gold/60" />
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                Tháng {d.mm}
-              </p>
-              <p className="mt-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                {d.year}
-              </p>
+              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Tháng {d.mm}</p>
+              <p className="mt-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">{d.year}</p>
             </div>
           </div>
-          {wedding.lunarDate && (
-            <p className="mt-4 text-sm italic text-muted-foreground">
-              {wedding.lunarDate}
-            </p>
-          )}
+          {wedding.lunarDate && <p className="mt-4 text-sm italic text-muted-foreground">{wedding.lunarDate}</p>}
         </div>
       </div>
 
       <a
         href="#loi-moi"
-        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-md text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-md text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground transition hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
       >
         Kéo xuống
-        <span className="h-10 w-px bg-gradient-to-b from-gold to-transparent" />
+        <span className="h-8 w-px bg-gradient-to-b from-gold to-transparent" />
       </a>
     </section>
   )
@@ -167,16 +144,14 @@ function Hero() {
 
 function Invitation() {
   return (
-    <section id="loi-moi" className="scroll-mt-8 px-4 py-24 sm:px-6 sm:py-32">
+    <section id="loi-moi" className="scroll-mt-8 px-4 py-16 sm:px-6 sm:py-20">
       <Reveal className="mx-auto flex max-w-reading flex-col items-center text-center">
         <HySeal className="size-16 text-3xl" />
-        <p className="mt-10 font-display text-3xl leading-snug italic text-primary sm:text-4xl">
+        <p className="mt-8 font-display text-3xl leading-snug italic text-primary sm:mt-10 sm:text-4xl">
           “{wedding.verse}”
         </p>
-        <div className="gold-rule my-10 w-40" />
-        <p className="text-base leading-8 text-foreground/80 sm:text-lg sm:leading-9">
-          {wedding.invitation}
-        </p>
+        <div className="gold-rule my-8 w-40 sm:my-10" />
+        <p className="text-base leading-8 text-foreground/80 sm:text-lg sm:leading-9">{wedding.invitation}</p>
       </Reveal>
     </section>
   )
@@ -194,32 +169,15 @@ function FamilyCard({
       delay={align === 'right' ? 150 : 0}
       className={`flex flex-col ${align === 'right' ? 'md:items-start md:text-left' : 'md:items-end md:text-right'} items-center text-center`}
     >
-      <p className="text-[0.7rem] font-medium uppercase tracking-[0.35em] text-gold">
-        {person.title}
-      </p>
+      <p className="text-[0.7rem] font-medium uppercase tracking-[0.35em] text-gold">{person.title}</p>
       <dl className="mt-5 space-y-1.5 text-sm text-muted-foreground">
-        <div>
-          <dt className="sr-only">Bố</dt>
-          <dd>Ông {person.father ?? <Pending />}</dd>
-        </div>
-        <div>
-          <dt className="sr-only">Mẹ</dt>
-          <dd>Bà {person.mother ?? <Pending />}</dd>
-        </div>
-        <div>
-          <dt className="sr-only">Quê quán</dt>
-          <dd>
-            {person.hometown ?? <Pending label="Địa chỉ đang cập nhật" />}
-          </dd>
-        </div>
+        <div><dt className="sr-only">Bố</dt><dd>Ông {person.father ?? <Pending />}</dd></div>
+        <div><dt className="sr-only">Mẹ</dt><dd>Bà {person.mother ?? <Pending />}</dd></div>
+        <div><dt className="sr-only">Quê quán</dt><dd>{person.hometown ?? <Pending label="Địa chỉ đang cập nhật" />}</dd></div>
       </dl>
-      <div className="gold-rule my-8 w-32" />
-      <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-        {person.role}
-      </p>
-      <h2 className="mt-2 font-display text-5xl text-primary sm:text-6xl">
-        {person.name}
-      </h2>
+      <div className="gold-rule my-6 w-32 sm:my-8" />
+      <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{person.role}</p>
+      <h2 className="mt-2 font-display text-5xl text-primary sm:text-6xl">{person.name}</h2>
     </Reveal>
   )
 }
@@ -230,19 +188,12 @@ function Pending({ label = PENDING }: { label?: string }) {
 
 function Couple() {
   return (
-    <section className="px-4 py-24 sm:px-6">
+    <section className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-content">
-        <Reveal>
-          <SectionLabel>Cô dâu &amp; Chú rể</SectionLabel>
-        </Reveal>
-        <div className="mt-16 grid items-center gap-14 md:grid-cols-[1fr_auto_1fr] md:gap-10">
+        <Reveal><SectionLabel>Cô dâu &amp; Chú rể</SectionLabel></Reveal>
+        <div className="mt-10 grid items-center gap-10 md:mt-12 md:grid-cols-[1fr_auto_1fr] md:gap-10">
           <FamilyCard person={wedding.groom} align="left" />
-          <span
-            aria-hidden="true"
-            className="text-center font-script text-7xl text-gold-foil md:text-8xl"
-          >
-            &amp;
-          </span>
+          <span aria-hidden="true" className="text-center font-script text-7xl text-gold-foil md:text-8xl">&amp;</span>
           <FamilyCard person={wedding.bride} align="right" />
         </div>
       </div>
@@ -252,13 +203,11 @@ function Couple() {
 
 function Album() {
   return (
-    <section id="album" className="px-4 py-24 sm:px-6">
+    <section id="album" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-content">
         <Reveal>
           <SectionLabel>Album cưới</SectionLabel>
-          <h2 className="mt-6 text-center font-display text-5xl text-primary sm:text-6xl">
-            Khoảnh khắc yêu thương
-          </h2>
+          <h2 className="mt-5 text-center font-display text-5xl text-primary sm:mt-6 sm:text-6xl">Khoảnh khắc yêu thương</h2>
         </Reveal>
         <PhotoAlbum />
       </div>
@@ -269,28 +218,18 @@ function Album() {
 function SaveTheDate() {
   const d = dateParts(wedding.date)
   return (
-    <section className="px-4 py-24 sm:px-6 sm:py-32">
-      <div className="mx-auto grid max-w-content items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
+    <section className="px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto grid max-w-content items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
         <Reveal>
           <SectionLabel>Ngày chung đôi</SectionLabel>
-          <h2 className="mt-8 text-center font-display text-5xl leading-tight text-primary sm:text-6xl lg:text-left">
+          <h2 className="mt-6 text-center font-display text-5xl leading-tight text-primary sm:mt-8 sm:text-6xl lg:text-left">
             {d.weekday}, ngày {d.dd}
-            <span className="block italic text-foreground/70">
-              tháng {d.mm} năm {d.year}
-            </span>
+            <span className="block italic text-foreground/70">tháng {d.mm} năm {d.year}</span>
           </h2>
-          {wedding.lunarDate && (
-            <p className="mt-4 text-center italic text-muted-foreground lg:text-left">
-              {wedding.lunarDate}
-            </p>
-          )}
-          <div className="mt-10">
-            <Countdown />
-          </div>
+          {wedding.lunarDate && <p className="mt-4 text-center italic text-muted-foreground lg:text-left">{wedding.lunarDate}</p>}
+          <div className="mt-8"><Countdown /></div>
         </Reveal>
-        <Reveal delay={150} className="mx-auto w-full max-w-sm">
-          <WeddingCalendar />
-        </Reveal>
+        <Reveal delay={150} className="mx-auto w-full max-w-sm"><WeddingCalendar /></Reveal>
       </div>
     </section>
   )
@@ -299,11 +238,7 @@ function SaveTheDate() {
 function calendarLink(event: WeddingEvent) {
   const start = toVietnamDate(event.startsAt)
   const end = new Date(start.getTime() + 2 * 60 * 60 * 1000)
-  const fmt = (date: Date) =>
-    date
-      .toISOString()
-      .replace(/[-:]/g, '')
-      .replace(/\.\d{3}/, '')
+  const fmt = (date: Date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: `${event.name} — ${wedding.groom.name} & ${wedding.bride.name}`,
@@ -315,83 +250,34 @@ function calendarLink(event: WeddingEvent) {
 
 function Events() {
   return (
-    <section className="px-4 py-24 sm:px-6">
+    <section className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-content">
         <Reveal>
           <SectionLabel>Chương trình</SectionLabel>
-          <h2 className="mt-6 text-center font-display text-5xl text-primary sm:text-6xl">
-            Sự kiện cưới
-          </h2>
+          <h2 className="mt-5 text-center font-display text-5xl text-primary sm:mt-6 sm:text-6xl">Sự kiện cưới</h2>
         </Reveal>
-        <ol className="mx-auto mt-16 grid max-w-4xl gap-6 md:grid-cols-2">
+        <ol className="mx-auto mt-10 grid max-w-4xl gap-5 md:mt-12 md:grid-cols-2">
           {wedding.events.map((event, i) => {
             const t = dateParts(event.startsAt)
             return (
               <li key={event.id} className="flex">
-                <Reveal
-                  delay={i * 120}
-                  className="group relative flex w-full flex-col rounded-3xl border border-gold/40 bg-card/80 p-7 transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_24px_50px_-30px_oklch(0.47_0.15_27/0.55)] motion-reduce:transition-none"
-                >
-                  <span className="font-display text-sm text-gold">
-                    0{i + 1}
-                  </span>
-                  <h3 className="mt-3 font-display text-3xl text-primary">
-                    {event.name}
-                  </h3>
-                  <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                    {event.englishName}
-                  </p>
-                  <div className="gold-rule my-6" />
+                <Reveal delay={i * 120} className="group relative flex w-full flex-col rounded-3xl border border-gold/40 bg-card/80 p-6 transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_24px_50px_-30px_oklch(0.47_0.15_27/0.55)] motion-reduce:transition-none sm:p-7">
+                  <span className="font-display text-sm text-gold">0{i + 1}</span>
+                  <h3 className="mt-3 font-display text-3xl text-primary">{event.name}</h3>
+                  <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">{event.englishName}</p>
+                  <div className="gold-rule my-5" />
                   <div className="flex items-baseline gap-3">
                     <Clock className="size-4 shrink-0 translate-y-0.5 text-gold" />
-                    <p>
-                      <span className="font-display text-3xl text-foreground">
-                        {t.time}
-                      </span>
-                      <span className="ml-2 text-sm text-muted-foreground">
-                        {t.weekday}, {t.dd}/{t.mm}/{t.year}
-                      </span>
-                    </p>
+                    <p><span className="font-display text-3xl text-foreground">{t.time}</span><span className="ml-2 text-sm text-muted-foreground">{t.weekday}, {t.dd}/{t.mm}/{t.year}</span></p>
                   </div>
-                  {event.note && (
-                    <p className="mt-1 pl-7 text-sm text-muted-foreground">
-                      {event.note}
-                    </p>
-                  )}
+                  {event.note && <p className="mt-1 pl-7 text-sm text-muted-foreground">{event.note}</p>}
                   <div className="mt-4 flex items-start gap-3">
                     <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
-                    <div className="text-sm">
-                      <p className="font-medium text-foreground">
-                        {event.venue}
-                      </p>
-                      <p className="mt-0.5 text-muted-foreground">
-                        {event.address ?? (
-                          <Pending label="Địa chỉ đang cập nhật" />
-                        )}
-                      </p>
-                    </div>
+                    <div className="text-sm"><p className="font-medium text-foreground">{event.venue}</p><p className="mt-0.5 text-muted-foreground">{event.address ?? <Pending label="Địa chỉ đang cập nhật" />}</p></div>
                   </div>
-                  <div className="mt-auto flex flex-wrap gap-2 pt-8">
-                    {event.address && (
-                      <a
-                        href={mapsUrl(event.address)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
-                      >
-                        <MapPin className="size-3.5" />
-                        Chỉ đường
-                      </a>
-                    )}
-                    <a
-                      href={calendarLink(event)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 px-4 py-2 text-xs font-medium text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
-                    >
-                      <CalendarPlus className="size-3.5" />
-                      Lưu vào lịch
-                    </a>
+                  <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                    {event.address && <a href={mapsUrl(event.address)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"><MapPin className="size-3.5" />Chỉ đường</a>}
+                    <a href={calendarLink(event)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 px-4 py-2 text-xs font-medium text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"><CalendarPlus className="size-3.5" />Lưu vào lịch</a>
                   </div>
                 </Reveal>
               </li>
@@ -402,24 +288,17 @@ function Events() {
     </section>
   )
 }
+
 function QrCodes() {
   if (!wedding.qrCodes?.length) return null
-
   return (
-    <section className="py-16 px-4 max-w-4xl mx-auto text-center">
+    <section className="mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 sm:py-16">
       <Reveal>
-        <h2 className="font-script text-4xl sm:text-5xl text-primary mb-8">
-          Mừng cưới
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 justify-items-center">
+        <h2 className="mb-7 font-script text-4xl text-primary sm:mb-8 sm:text-5xl">Mừng cưới</h2>
+        <div className="grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 sm:gap-8">
           {wedding.qrCodes.map((qr, index) => (
             <div key={index} className="flex flex-col items-center">
-              <img
-                src={publicAsset(qr.src)}
-                alt={qr.alt}
-                loading="lazy"
-                className="w-64 sm:w-72 h-auto rounded-2xl shadow-md border border-gold/20"
-              />
+              <img src={publicAsset(qr.src)} alt={qr.alt} loading="lazy" className="w-64 rounded-2xl border border-gold/20 shadow-md sm:w-72" />
             </div>
           ))}
         </div>
@@ -427,34 +306,18 @@ function QrCodes() {
     </section>
   )
 }
+
 function Closing() {
   return (
-    <section className="relative isolate mt-12 overflow-hidden">
-      <img
-        src={publicAsset('/img/lotus-pond.png')}
-        alt="Đầm sen lúc bình minh với đôi hạc bay"
-        loading="lazy"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom"
-      />
+    <section className="relative isolate mt-8 overflow-hidden">
+      <img src={publicAsset('/img/lotus-pond.png')} alt="Đầm sen lúc bình minh với đôi hạc bay" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-background/55 to-background/0" />
-      <Reveal className="mx-auto flex min-h-[80svh] max-w-reading flex-col items-center px-4 pt-24 pb-56 text-center sm:px-6">
-        <p className="font-script text-5xl text-primary sm:text-6xl">
-          Rất hân hạnh được đón tiếp
-        </p>
-        <p className="mt-6 max-w-md text-base leading-8 text-foreground/80">
-          Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.
-        </p>
-        <p className="mt-10 font-display text-3xl text-primary">
-          {wedding.groom.name}{' '}
-          <span className="font-script text-gold">&amp;</span>{' '}
-          {wedding.bride.name}
-        </p>
+      <Reveal className="mx-auto flex min-h-[70svh] max-w-reading flex-col items-center px-4 pt-20 pb-44 text-center sm:min-h-[75svh] sm:px-6 sm:pt-24 sm:pb-52">
+        <p className="font-script text-5xl text-primary sm:text-6xl">Rất hân hạnh được đón tiếp</p>
+        <p className="mt-5 max-w-md text-base leading-8 text-foreground/80">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.</p>
+        <p className="mt-8 font-display text-3xl text-primary">{wedding.groom.name}{' '}<span className="font-script text-gold">&amp;</span>{' '}{wedding.bride.name}</p>
       </Reveal>
-      <footer className="absolute inset-x-0 bottom-0 flex justify-center pb-6">
-        <p className="rounded-full bg-background/75 px-4 py-1.5 text-[0.65rem] uppercase tracking-[0.3em] text-foreground/75 backdrop-blur">
-          Made with love · {dateParts(wedding.date).year}
-        </p>
-      </footer>
+      <footer className="absolute inset-x-0 bottom-0 flex justify-center pb-6"><p className="rounded-full bg-background/75 px-4 py-1.5 text-[0.65rem] uppercase tracking-[0.3em] text-foreground/75 backdrop-blur">Made with love · {dateParts(wedding.date).year}</p></footer>
     </section>
   )
 }
