@@ -56,7 +56,7 @@ code {
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.967 0.001 286.375);
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-border: oklch(0.92 0.004 286.375);
   --sidebar-ring: oklch(0.871 0.006 286.286);
 }
 
@@ -269,6 +269,53 @@ code {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Small playful interludes between sections as guests scroll. */
+.paper-grain > section:nth-of-type(2)::after,
+.paper-grain > section:nth-of-type(3)::after,
+.paper-grain > section:nth-of-type(4)::after,
+.paper-grain > section:nth-of-type(5)::after,
+.paper-grain > section:nth-of-type(6)::after,
+.paper-grain > section:nth-of-type(7)::after {
+  display: block;
+  width: fit-content;
+  max-width: min(90%, 38rem);
+  margin: 1.25rem auto -0.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid oklch(0.66 0.095 75 / 0.3);
+  border-radius: 9999px;
+  background: oklch(0.982 0.012 88 / 0.72);
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.paper-grain > section:nth-of-type(2)::after {
+  content: 'P.S. Đến chung vui thôi nhé — mang theo nụ cười là đủ, ăn ngon là quyền lợi!';
+}
+
+.paper-grain > section:nth-of-type(3)::after {
+  content: 'Tìm được đúng người rồi, giờ chỉ còn thống nhất xem tối nay ăn gì thôi.';
+}
+
+.paper-grain > section:nth-of-type(4)::after {
+  content: 'Ảnh có thể hơi nhiều, nhưng kỷ niệm đẹp thì không có nút “bỏ qua” đâu nhé.';
+}
+
+.paper-grain > section:nth-of-type(5)::after {
+  content: 'Đếm ngược đến ngày vui — cô dâu chú rể hồi hộp hơn cả khách mời đó!';
+}
+
+.paper-grain > section:nth-of-type(6)::after {
+  content: 'Nhớ sạc đầy điện thoại nhé: hôm ấy chúng ta cần thật nhiều ảnh và tiếng cười!';
+}
+
+.paper-grain > section:nth-of-type(7)::after {
+  content: 'Lời chúc quý hơn quà — còn quà mừng thì chúng mình xin nhận bằng cả hai tay ạ!';
 }
 
 @media (prefers-reduced-motion: reduce) {
