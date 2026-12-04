@@ -124,14 +124,9 @@ export const wedding: Wedding = {
     {
       src: '/img/album/Anh6.jpg',
       alt: 'Khoảnh khắc tình yêu đẹp nhất',
-    },
-     {
-      src: '/img/album/Anh7.jpg',
-      alt: 'Khoảnh khắc tình yêu đẹp nhất',
-    },
+      },
   ],
-}
- qrCodes: [
+  qrCodes: [
     {
       title: 'QR của chú rể',
       src: '/img/qr-chu-re.jpg',
@@ -143,6 +138,7 @@ export const wedding: Wedding = {
       alt: 'Mã QR mừng cưới cô dâu',
     },
   ],
+}
 const VN_OFFSET = '+07:00'
 
 /** Parses a wedding date-time string as Vietnam local time. */
