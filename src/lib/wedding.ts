@@ -129,12 +129,12 @@ export const wedding: Wedding = {
   qrCodes: [
     {
       title: 'QR của chú rể',
-      src: '/img/qr-chu-re.jpg',
+      src: '/img/album/qr-chu-re.jpg',
       alt: 'Mã QR mừng cưới chú rể',
     },
     {
       title: 'QR của cô dâu',
-      src: '/img/qr-co-dau.jpg',
+      src: '/img/album/qr-co-dau.jpg',
       alt: 'Mã QR mừng cưới cô dâu',
     },
   ],
