@@ -22,6 +22,10 @@ const AUTOPLAY_MS = 4000
 
 const newAlbumPhotos: WeddingPhoto[] = [
   {
+    src: '/img/album/Anh7.jpg',
+    alt: 'Một khoảnh khắc đáng nhớ trong album cưới',
+  },
+  {
     src: '/img/album/photobot1.jpg',
     alt: 'Khoảnh khắc đáng nhớ trong album cưới',
   },
@@ -40,6 +44,7 @@ const photoCaptions = [
   'Cảm ơn bạn đã hiện diện, để ngày vui của chúng mình thêm trọn vẹn.',
   'Từng khoảnh khắc bên nhau góp thành câu chuyện tình yêu của chúng mình.',
   'Mong chặng đường phía trước luôn đầy ắp tiếng cười, yêu thương và bình yên.',
+  'Mỗi tấm hình là một mảnh ghép nhỏ của hành trình thương nhau.',
 ]
 
 export function PhotoAlbum() {
@@ -51,10 +56,7 @@ export function PhotoAlbum() {
       <>
         <ul className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           {Array.from({ length: PLACEHOLDER_COUNT }, (_, i) => (
-            <li
-              key={i}
-              className="relative aspect-[3/4] overflow-hidden rounded-2xl"
-            >
+            <li key={i} className="relative aspect-[3/4] overflow-hidden rounded-2xl">
               <Reveal
                 delay={i * 80}
                 className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-gold/60 bg-card/60 p-4 text-center"
@@ -99,11 +101,9 @@ function Carousel({
 
   useEffect(() => {
     if (paused || photos.length < 2) return
-
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % photos.length)
     }, AUTOPLAY_MS)
-
     return () => window.clearInterval(timer)
   }, [paused, photos.length])
 
@@ -124,9 +124,7 @@ function Carousel({
               aria-hidden={photoIndex !== index}
               tabIndex={photoIndex === index ? 0 : -1}
               className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ease-in-out motion-reduce:transition-none ${
-                photoIndex === index
-                  ? 'z-10 opacity-100'
-                  : 'pointer-events-none opacity-0'
+                photoIndex === index ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
               }`}
             >
               <AlbumImage
@@ -144,21 +142,15 @@ function Carousel({
                 key={photo.src}
                 aria-hidden={photoIndex !== index}
                 className={`absolute inset-x-6 bottom-8 transition-all duration-700 sm:inset-x-12 sm:bottom-12 ${
-                  photoIndex === index
-                    ? 'translate-y-0 opacity-100'
-                    : 'translate-y-3 opacity-0'
+                  photoIndex === index ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
                 }`}
               >
-                <Heart
-                  aria-hidden="true"
-                  className="mb-3 size-5 fill-current text-rose-200"
-                />
+                <Heart aria-hidden="true" className="mb-3 size-5 fill-current text-rose-200" />
                 <p className="max-w-2xl font-display text-xl leading-relaxed drop-shadow sm:text-3xl">
                   {photoCaptions[photoIndex] ?? photo.alt}
                 </p>
                 <p className="mt-3 text-xs tracking-[0.25em] text-white/75">
-                  {String(photoIndex + 1).padStart(2, '0')} /{' '}
-                  {String(photos.length).padStart(2, '0')}
+                  {String(photoIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
                 </p>
               </div>
             ))}
@@ -206,9 +198,7 @@ function Carousel({
               aria-label={`Chuyển đến ảnh ${dotIndex + 1}`}
               aria-current={dotIndex === index ? 'true' : undefined}
               className={`h-2.5 rounded-full transition-all motion-reduce:transition-none ${
-                dotIndex === index
-                  ? 'w-8 bg-primary'
-                  : 'w-2.5 bg-gold/50 hover:bg-gold'
+                dotIndex === index ? 'w-8 bg-primary' : 'w-2.5 bg-gold/50 hover:bg-gold'
               }`}
             />
           ))}
@@ -252,10 +242,7 @@ function Lightbox({
   }
 
   return (
-    <Dialog
-      open={photo !== null}
-      onOpenChange={(next) => !next && onChange(null)}
-    >
+    <Dialog open={photo !== null} onOpenChange={(next) => !next && onChange(null)}>
       <DialogContent
         className="max-w-[calc(100%-1.5rem)] gap-3 border-gold/40 bg-card p-3 sm:max-w-4xl sm:p-4"
         onKeyDown={(e) => {
