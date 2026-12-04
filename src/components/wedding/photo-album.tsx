@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight, ImageIcon } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Heart, ImageIcon } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -11,7 +11,16 @@ import { wedding, type WeddingPhoto } from '@/lib/wedding'
 import { Reveal } from '@/components/wedding/reveal'
 
 const PLACEHOLDER_COUNT = 6
-const AUTOPLAY_MS = 3500
+const AUTOPLAY_MS = 5000
+
+const photoCaptions = [
+  'Giữa muôn người, chúng mình tìm thấy nhau và chọn nắm tay nhau qua những chặng đường.',
+  'Yêu thương không chỉ là lời hứa, mà còn là những dịu dàng dành cho nhau mỗi ngày.',
+  'Niềm vui hôm nay được vun đầy bởi tình yêu thương và sự chúc phúc của gia đình.',
+  'Một ngày đáng nhớ, nơi hai tiếng “đồng ý” mở ra hành trình chung đôi.',
+  'Từ hôm nay, mọi bình yên và ước mơ đều có một người cùng sẻ chia.',
+  'Cảm ơn bạn đã hiện diện, để ngày vui của chúng mình thêm trọn vẹn.',
+]
 
 export function PhotoAlbum() {
   const photos = wedding.photos
@@ -84,53 +93,88 @@ function Carousel({
 
   return (
     <div
-      className="group/carousel mt-16"
+      className="mt-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setPaused(false)
+        }
+      }}
     >
-      <div className="relative overflow-hidden rounded-3xl border border-gold/40 bg-card/60 p-2 sm:p-3">
-        <div
-          className="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
+      <div className="relative overflow-hidden rounded-3xl border border-gold/40 bg-card/60 p-2 shadow-[0_24px_70px_-35px_oklch(0.4_0.12_27/0.55)] sm:p-3">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted sm:aspect-[16/10]">
           {photos.map((photo, photoIndex) => (
             <button
               key={photo.src}
               type="button"
               onClick={() => onOpen(photoIndex)}
               aria-label={`Xem ảnh lớn: ${photo.alt}`}
-              className="aspect-[4/5] min-w-full overflow-hidden rounded-2xl sm:aspect-[16/10]"
+              aria-hidden={photoIndex !== index}
+              tabIndex={photoIndex === index ? 0 : -1}
+              className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ease-in-out motion-reduce:transition-none ${
+                photoIndex === index
+                  ? 'z-10 opacity-100'
+                  : 'pointer-events-none opacity-0'
+              }`}
             >
               <AlbumImage
                 photo={photo}
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03] motion-reduce:transition-none"
+                className={`h-full w-full object-cover transition-transform duration-[6000ms] ease-out motion-reduce:transition-none ${
+                  photoIndex === index ? 'scale-105' : 'scale-100'
+                }`}
               />
             </button>
           ))}
-        </div>
 
-        {photos.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              aria-label="Ảnh trước"
-              className="absolute left-5 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold/60 bg-background/85 text-foreground shadow-lg backdrop-blur transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
-            >
-              <ChevronLeft className="size-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              aria-label="Ảnh tiếp theo"
-              className="absolute right-5 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold/60 bg-background/85 text-foreground shadow-lg backdrop-blur transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
-            >
-              <ChevronRight className="size-5" />
-            </button>
-          </>
-        )}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-6 pb-8 pt-28 text-left text-white sm:px-12 sm:pb-12">
+            {photos.map((photo, photoIndex) => (
+              <div
+                key={photo.src}
+                aria-hidden={photoIndex !== index}
+                className={`absolute inset-x-6 bottom-8 transition-all duration-700 sm:inset-x-12 sm:bottom-12 ${
+                  photoIndex === index
+                    ? 'translate-y-0 opacity-100'
+                    : 'translate-y-3 opacity-0'
+                }`}
+              >
+                <Heart
+                  aria-hidden="true"
+                  className="mb-3 size-5 fill-current text-rose-200"
+                />
+                <p className="max-w-2xl font-display text-xl leading-relaxed drop-shadow sm:text-3xl">
+                  {photoCaptions[photoIndex] ?? photo.alt}
+                </p>
+                <p className="mt-3 text-xs tracking-[0.25em] text-white/75">
+                  {String(photoIndex + 1).padStart(2, '0')} /{' '}
+                  {String(photos.length).padStart(2, '0')}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {photos.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label="Ảnh trước"
+                className="absolute left-4 top-1/2 z-30 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-black/30 text-white shadow-lg backdrop-blur transition hover:scale-105 hover:bg-black/55 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/80 sm:left-6"
+              >
+                <ChevronLeft className="size-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label="Ảnh tiếp theo"
+                className="absolute right-4 top-1/2 z-30 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-black/30 text-white shadow-lg backdrop-blur transition hover:scale-105 hover:bg-black/55 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/80 sm:right-6"
+              >
+                <ChevronRight className="size-5" />
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
       {photos.length > 1 && (
