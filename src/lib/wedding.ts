@@ -134,7 +134,7 @@ export const wedding: Wedding = {
     },
     {
       title: 'QR của cô dâu',
-      src: '/img/album/qr-co-dau.jpg',
+      src: '/img/album/qr-co-dau.jpg?v=20261212',
       alt: 'Mã QR mừng cưới cô dâu',
     },
   ],
